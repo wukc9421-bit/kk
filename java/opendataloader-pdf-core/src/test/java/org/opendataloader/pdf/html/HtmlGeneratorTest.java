@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.opendataloader.pdf.utils.OutputType;
 import org.verapdf.wcag.algorithms.entities.content.TextChunk;
 import org.verapdf.wcag.algorithms.entities.content.TextLine;
 import org.verapdf.wcag.algorithms.entities.geometry.BoundingBox;
@@ -101,7 +102,7 @@ class HtmlGeneratorTest {
         TextLine line = new TextLine(chunk);
         StringBuilder sb = new StringBuilder();
 
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.FORMATTED_HTML);
 
         String expected;
         if (strikethrough || italic || colorNonBlack || (int) Math.round(fontWeight) != 400 || !NodeUtils.areCloseNumbers(fontSize, 12.0)) {
@@ -117,7 +118,7 @@ class HtmlGeneratorTest {
     void testEmptyLine() {
         TextLine line = new TextLine();
         StringBuilder sb = new StringBuilder();
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.FORMATTED_HTML);
         assertEquals("", sb.toString());
     }
 
@@ -136,7 +137,7 @@ class HtmlGeneratorTest {
         chunk.setFontWeight(400);
         TextLine line = new TextLine(chunk);
         StringBuilder sb = new StringBuilder();
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.HTML);
         assertEquals("x", sb.toString());
     }
 
@@ -154,7 +155,7 @@ class HtmlGeneratorTest {
         chunk.setFontWeight(400.0);
         TextLine line = new TextLine(chunk);
         StringBuilder sb = new StringBuilder();
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.FORMATTED_HTML);
         assertEquals("y", sb.toString());
     }
 
@@ -163,7 +164,7 @@ class HtmlGeneratorTest {
         TextChunk chunk = createChunk("z", false, false, false, 0.0, 12.0);
         TextLine line = new TextLine(chunk);
         StringBuilder sb = new StringBuilder();
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.FORMATTED_HTML);
         assertEquals("<span style=\"font-weight: 100;\">z</span>", sb.toString());
     }
 
@@ -181,7 +182,7 @@ class HtmlGeneratorTest {
         line.add(spaceChunk);
         line.add(worldChunk);
         StringBuilder sb = new StringBuilder();
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.FORMATTED_HTML);
 
         String expected = "<span style=\"font-style: italic; color: rgb(0, 0, 255);\">Hello</span>"
             + " "
@@ -200,7 +201,7 @@ class HtmlGeneratorTest {
 
         TextLine line = new TextLine(chunk);
         StringBuilder sb = new StringBuilder();
-        HtmlGenerator.getTextFromLineForHTML(line, sb);
+        HtmlGenerator.getTextFromLineForHTML(line, sb, OutputType.FORMATTED_HTML);
 
         assertEquals("<span style=\"text-decoration: line-through; font-style: italic; "
                 + "color: rgb(0, 255, 0); font-weight: 300;\">order</span>",
